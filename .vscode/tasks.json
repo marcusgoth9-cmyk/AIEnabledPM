@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+    "-std=c11", "-Wall", "-Wextra", "-Wpedantic",
+    "-g", "-O0",
+    "-I", "${workspaceFolder}\\c\\include",
+    "-o", "${workspaceFolder}\\sim.exe",
+    "${workspaceFolder}\\c\\src\\main.c",
+    "${workspaceFolder}\\c\\src\\battery_charger.c"
+],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "${workspaceFolder}/sim.exe",
+      "dependsOn": "build",
+      "problemMatcher": []
+    }
+  ]
+}

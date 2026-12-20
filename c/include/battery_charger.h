@@ -59,23 +59,23 @@ typedef struct {
     uint32_t term_hold_ms;       /* i < i_term muss so lange anliegen       */
     uint32_t precharge_timeout_ms;
     uint32_t charge_timeout_ms;  /* CC + CV zusammen                        */
-} chg_config_t;
+} charger_config_t;
  
 /* ---------- Kontext (interner Zustand) ---------- */
 typedef struct {
-    chg_config_t cfg;
-    chg_state_t  state;
-    chg_fault_t  fault;
+    charger_config_t cfg;
+    charger_state_t  state;
+    charger_fault_t  fault;
     uint32_t     state_time_ms;  /* Zeit im aktuellen Zustand      */
     uint32_t     charge_time_ms; /* Gesamtzeit CC+CV               */
     uint32_t     term_timer_ms;
-} chg_ctx_t;
+} charger_ctx_t;
  
-void charger_init(chg_ctx_t *ctx, const chg_config_t *cfg);
-void charger_reset(chg_ctx_t *ctx);   /* Fehler quittieren */
+void charger_init(charger_ctx_t *ctx, const charger_config_t *cfg);
+void charger_reset(charger_ctx_t *ctx);   /* Fehler quittieren */
  
 /* Periodisch aufrufen (z.B. alle 10..100 ms), dt_ms = Aufrufperiode */
-void charger_step(chg_ctx_t *ctx, const chg_input_t *in,
-                  chg_output_t *out, uint32_t dt_ms);
+void charger_step(charger_ctx_t *ctx, const charger_input_t *in,
+                  charger_output_t *out, uint32_t dt_ms);
 
 #endif
