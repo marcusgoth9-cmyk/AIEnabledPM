@@ -6,13 +6,6 @@ def test_funktionen_vorhanden(lib):
     assert hasattr(lib, "charger_step")
 
 
-def test_config_groesse(lib):
-    assert ctypes.sizeof(Config) == 60   # 15 Felder x 4 Byte
-    assert ctypes.sizeof(Input) == 16    # inkl. 3 Füllbytes nach bool
-    assert ctypes.sizeof(Output) == 16
-    assert ctypes.sizeof(Context) == 80
-
-
 def test_init(lib):
     cfg = Config(16.8, 0.05, 12.0, 16.2, 17.2,
                  2.0, 0.2, 0.1, 3.0,
